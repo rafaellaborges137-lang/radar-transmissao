@@ -1,0 +1,8 @@
+# arquivos originais (grandes) e tabelas com nomes reais nunca vao para o GitHub
+dados/bruto/*
+!dados/bruto/LEIA-ME.md
+dados/privado/
+__pycache__/
+.venv/
+.pbi/
+*.abf

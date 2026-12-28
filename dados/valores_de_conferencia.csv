@@ -1,0 +1,51 @@
+pagina,filtro,medida,valor
+2 Confiabilidade,Mar/2025,Avaliadas Transmissora,53.0
+2 Confiabilidade,Mar/2025,% No Prazo Transmissora,0.2264
+2 Confiabilidade,Mar/2025,Avaliadas SFT,44.0
+2 Confiabilidade,Mar/2025,% No Prazo SFT,0.4545
+1 Panorama,Mar/2025,% Obras com Atraso,0.1669
+2 Confiabilidade,Jun/2025,Avaliadas Transmissora,52.0
+2 Confiabilidade,Jun/2025,% No Prazo Transmissora,0.25
+2 Confiabilidade,Jun/2025,Avaliadas SFT,49.0
+2 Confiabilidade,Jun/2025,% No Prazo SFT,0.551
+1 Panorama,Jun/2025,% Obras com Atraso,0.2003
+2 Confiabilidade,Set/2025,Avaliadas Transmissora,47.0
+2 Confiabilidade,Set/2025,% No Prazo Transmissora,0.0638
+2 Confiabilidade,Set/2025,Avaliadas SFT,42.0
+2 Confiabilidade,Set/2025,% No Prazo SFT,0.3333
+1 Panorama,Set/2025,% Obras com Atraso,0.2206
+2 Confiabilidade,Dez/2025,Avaliadas Transmissora,35.0
+2 Confiabilidade,Dez/2025,% No Prazo Transmissora,0.0857
+2 Confiabilidade,Dez/2025,Avaliadas SFT,28.0
+2 Confiabilidade,Dez/2025,% No Prazo SFT,0.4643
+1 Panorama,Dez/2025,% Obras com Atraso,0.2365
+2 Confiabilidade,Mar/2026,Avaliadas Transmissora,39.0
+2 Confiabilidade,Mar/2026,% No Prazo Transmissora,0.0513
+2 Confiabilidade,Mar/2026,Avaliadas SFT,29.0
+2 Confiabilidade,Mar/2026,% No Prazo SFT,0.4138
+1 Panorama,Mar/2026,% Obras com Atraso,0.2282
+2 Confiabilidade,Jun/2026,Avaliadas Transmissora,31.0
+2 Confiabilidade,Jun/2026,% No Prazo Transmissora,0.0
+2 Confiabilidade,Jun/2026,Avaliadas SFT,31.0
+2 Confiabilidade,Jun/2026,% No Prazo SFT,0.2258
+1 Panorama,Jun/2026,% Obras com Atraso,0.2473
+2 Confiabilidade,Set/2026,Avaliadas Transmissora,28.0
+2 Confiabilidade,Set/2026,% No Prazo Transmissora,0.0
+2 Confiabilidade,Set/2026,Avaliadas SFT,19.0
+2 Confiabilidade,Set/2026,% No Prazo SFT,0.1053
+1 Panorama,Set/2026,% Obras com Atraso,0.2645
+3 Radar,Até 6 meses,Comparacoes,140.0
+3 Radar,Até 6 meses,% Adiadas,0.65
+3 Radar,Mais de 6 meses,Comparacoes,453.0
+3 Radar,Mais de 6 meses,% Adiadas,0.0375
+3 Radar,Set/2026,Obras no Radar,52.0
+4 Interrupcoes,Tudo,Ocorrencias,6922.0
+4 Interrupcoes,Tudo,Maior Ocorrencia (MW),24566.0
+4 Interrupcoes,2023,Carga Cortada (MW),46175.1
+4 Interrupcoes,2023,Ocorrencias,440.0
+4 Interrupcoes,2024,Carga Cortada (MW),28405.4
+4 Interrupcoes,2024,Ocorrencias,442.0
+4 Interrupcoes,2025,Carga Cortada (MW),37548.3
+4 Interrupcoes,2025,Ocorrencias,405.0
+4 Interrupcoes,2026,Carga Cortada (MW),23301.4
+4 Interrupcoes,2026,Ocorrencias,276.0

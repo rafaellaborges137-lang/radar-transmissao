@@ -1,0 +1,3 @@
+pergunta,n_treino,n_teste,regra_simples,modelo,ganho_min,ganho_max
+Erro medio em dias (menor e melhor),401,192,131.781,120.61,-11.354,37.345
+"Acerto em ordenar adiamentos, AUC (maior e melhor)",401,192,0.899,0.926,0.003,0.056

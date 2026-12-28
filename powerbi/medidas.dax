@@ -1,0 +1,110 @@
+// Medidas do Radar da Transmissao. Crie todas na tabela _Medidas.
+// Colunas de sim/nao valem 1 ou 0.
+
+// ---------- 1 Panorama ----------
+% Obras com Atraso =
+VAR UltimaEdicao = MAX ( dEdicao[ordem] )
+RETURN
+    CALCULATE (
+        DIVIDE ( SUM ( fPanorama[obras_com_atraso] ), SUM ( fPanorama[obras_monitoradas] ) ),
+        dEdicao[ordem] = UltimaEdicao
+    )
+
+Variação do Atraso (p.p.) =
+VAR UltimaEdicao = MAX ( dEdicao[ordem] )
+VAR Atual = [% Obras com Atraso]
+VAR Anterior =
+    CALCULATE ( [% Obras com Atraso], REMOVEFILTERS ( dEdicao ), dEdicao[ordem] = UltimaEdicao - 1 )
+RETURN
+    IF ( NOT ISBLANK ( Anterior ), ( Atual - Anterior ) * 100 )
+
+Obras Monitoradas =
+VAR UltimaEdicao = MAX ( dEdicao[ordem] )
+RETURN
+    CALCULATE ( SUM ( fPanorama[obras_monitoradas] ), dEdicao[ordem] = UltimaEdicao )
+
+// ---------- 2 Confiabilidade ----------
+Avaliadas Transmissora = CALCULATE ( COUNTROWS ( fPrevisao ), fPrevisao[avaliavel_transm] = 1 )
+
+Avaliadas SFT = CALCULATE ( COUNTROWS ( fPrevisao ), fPrevisao[avaliavel_sft] = 1 )
+
+% No Prazo Transmissora =
+DIVIDE (
+    CALCULATE ( COUNTROWS ( fPrevisao ), fPrevisao[no_prazo_transm] = 1 ) + 0,
+    [Avaliadas Transmissora]
+)
+
+% No Prazo SFT =
+DIVIDE (
+    CALCULATE ( COUNTROWS ( fPrevisao ), fPrevisao[no_prazo_sft] = 1 ) + 0,
+    [Avaliadas SFT]
+)
+
+Diferença SFT (p.p.) = ( [% No Prazo SFT] - [% No Prazo Transmissora] ) * 100
+
+// So mostra o percentual por grupo quando ha pelo menos 10 previsoes avaliadas
+% No Prazo por Grupo = IF ( [Avaliadas Transmissora] >= 10, [% No Prazo Transmissora] )
+
+Chance de Estar Pronta = MAX ( fCurva[chance] )
+
+Margem Mínima = MAX ( fCurva[margem_min] )
+
+Margem Máxima = MAX ( fCurva[margem_max] )
+
+// ---------- 3 Radar ----------
+Obras no Radar =
+VAR UltimaEdicao = MAX ( dEdicao[ordem] )
+RETURN
+    CALCULATE (
+        DISTINCTCOUNT ( fPrevisao[obra] ),
+        dEdicao[ordem] = UltimaEdicao,
+        fPrevisao[aberta] = 1,
+        fPrevisao[faixa_prazo] = "Até 6 meses"
+    )
+
+Comparações = CALCULATE ( COUNTROWS ( fPrevisao ), fPrevisao[tem_edicao_seguinte] = 1 )
+
+% Adiadas =
+DIVIDE (
+    CALCULATE ( COUNTROWS ( fPrevisao ), fPrevisao[tem_edicao_seguinte] = 1, fPrevisao[adiou_transm] = 1 ) + 0,
+    [Comparações]
+)
+
+% Antecipadas =
+DIVIDE (
+    CALCULATE ( COUNTROWS ( fPrevisao ), fPrevisao[tem_edicao_seguinte] = 1, fPrevisao[antecipou_transm] = 1 ) + 0,
+    [Comparações]
+)
+
+// ---------- 4 Interrupcoes ----------
+Ocorrências = DISTINCTCOUNT ( fInterrupcao[cod_perturbacao] )
+
+Carga Cortada (MW) = SUM ( fInterrupcao[mw] )
+
+Energia Não Suprida (MWh) = SUM ( fInterrupcao[mwh] )
+
+Tempo Médio (min) =
+DIVIDE ( SUMX ( fInterrupcao, fInterrupcao[mw] * fInterrupcao[minutos] ), [Carga Cortada (MW)] )
+
+Maior Ocorrência (MW) = MAXX ( VALUES ( fInterrupcao[cod_perturbacao] ), [Carga Cortada (MW)] )
+
+Ranking da Ocorrência =
+IF (
+    HASONEVALUE ( fInterrupcao[cod_perturbacao] ),
+    RANKX ( ALLSELECTED ( fInterrupcao[cod_perturbacao] ), [Carga Cortada (MW)],, DESC )
+)
+
+// ---------- Grupo de calculo "Comparação", coluna "Período" ----------
+// Modelagem > Grupo de calculo. Use so em visuais filtrados pelo dCalendario.
+// Item "Atual":
+//     SELECTEDMEASURE ()
+// Item "Ano anterior":
+//     CALCULATE ( SELECTEDMEASURE (), SAMEPERIODLASTYEAR ( dCalendario[data] ) )
+// Item "Variação %" (formato 0,0%):
+//     VAR Atual = SELECTEDMEASURE ()
+//     VAR Anterior = CALCULATE ( SELECTEDMEASURE (), SAMEPERIODLASTYEAR ( dCalendario[data] ) )
+//     RETURN DIVIDE ( Atual - Anterior, Anterior )
+
+// ---------- Parametro de campo "Métrica" ----------
+// Modelagem > Novo parametro > Campos. Escolha:
+//     Carga Cortada (MW), Energia Não Suprida (MWh), Tempo Médio (min), Ocorrências
