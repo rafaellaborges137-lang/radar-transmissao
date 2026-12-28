@@ -1,0 +1,237 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "92bfb4c5729ba16d9094",
+  "position": {
+    "x": 10,
+    "y": 670,
+    "z": 0,
+    "height": 400,
+    "width": 1900,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "experimento_modelo"
+                    }
+                  },
+                  "Property": "pergunta"
+                }
+              },
+              "queryRef": "experimento_modelo.pergunta",
+              "nativeQueryRef": "Pergunta",
+              "displayName": "Pergunta"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "experimento_modelo"
+                    }
+                  },
+                  "Property": "regra_simples"
+                }
+              },
+              "queryRef": "experimento_modelo.regra_simples",
+              "nativeQueryRef": "Regra simples",
+              "displayName": "Regra simples"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "experimento_modelo"
+                    }
+                  },
+                  "Property": "modelo"
+                }
+              },
+              "queryRef": "experimento_modelo.modelo",
+              "nativeQueryRef": "Modelo",
+              "displayName": "Modelo"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "experimento_modelo"
+                    }
+                  },
+                  "Property": "ganho_min"
+                }
+              },
+              "queryRef": "experimento_modelo.ganho_min",
+              "nativeQueryRef": "Ganho mínimo",
+              "displayName": "Ganho mínimo"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "experimento_modelo"
+                    }
+                  },
+                  "Property": "ganho_max"
+                }
+              },
+              "queryRef": "experimento_modelo.ganho_max",
+              "nativeQueryRef": "Ganho máximo",
+              "displayName": "Ganho máximo"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "experimento_modelo"
+                  }
+                },
+                "Property": "regra_simples"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "grid": [
+        {
+          "properties": {
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "24D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnFormatting": [
+        {
+          "properties": {
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "3L"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "experimento_modelo.regra_simples"
+          }
+        },
+        {
+          "properties": {
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "3L"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "experimento_modelo.modelo"
+          }
+        },
+        {
+          "properties": {
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "3L"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "experimento_modelo.ganho_min"
+          }
+        },
+        {
+          "properties": {
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "3L"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "experimento_modelo.ganho_max"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Experimento com modelo: ganho inconclusivo'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Tabela que compara a regra simples e o modelo no erro em dias e na ordenação dos adiamentos. O ganho foi inconclusivo.'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'No erro em dias, o ganho pode ser positivo ou negativo.'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,49 @@
+table dEdicao
+	lineageTag: de54e6cf-bcc0-4cdb-9c24-6da4cb4e3930
+
+	column edicao
+		dataType: string
+		lineageTag: 7c07a883-57de-4f65-9dc3-ed84dff1f942
+		sourceColumn: edicao
+
+	column ordem
+		dataType: int64
+		lineageTag: c3ff5533-59a4-4c0c-865b-2c06ad5e637d
+		summarizeBy: none
+		sourceColumn: ordem
+
+	column dt_edicao
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 2f4f441a-0801-4b8f-bbe2-15ea72a7a9c7
+		sourceColumn: dt_edicao
+
+	column rotulo
+		dataType: string
+		lineageTag: 09e26059-4161-4411-b9b7-96958b0dd48f
+		sourceColumn: rotulo
+		sortByColumn: ordem
+
+	column madura
+		dataType: int64
+		lineageTag: d010f3d0-84c6-4027-82c7-97dafce2f001
+		summarizeBy: none
+		sourceColumn: madura
+
+	partition dEdicao = m
+		mode: import
+		source =
+				let
+				    Arquivo = Csv.Document(File.Contents(PastaDados & "dEdicao.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Arquivo, [PromoteAllScalars = true]),
+				    Vazios = Table.ReplaceValue(Cabecalho, "", null, Replacer.ReplaceValue, Table.ColumnNames(Cabecalho)),
+				    Tipos = Table.TransformColumnTypes(Vazios, {
+				        {"edicao", type text},
+				        {"ordem", Int64.Type},
+				        {"dt_edicao", type date},
+				        {"rotulo", type text},
+				        {"madura", Int64.Type}
+				    }, "en-US")
+				in
+				    Tipos
+

@@ -1,0 +1,137 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "15fb0b630b8e3b338951",
+  "position": {
+    "x": 1232.9372351295667,
+    "y": 0,
+    "z": 2,
+    "height": 1080.62111593159,
+    "width": 668.955928910032,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dObra"
+                    }
+                  },
+                  "Property": "transmissora"
+                }
+              },
+              "queryRef": "dObra.transmissora",
+              "nativeQueryRef": "transmissora",
+              "active": true
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "% No Prazo por Grupo"
+                }
+              },
+              "queryRef": "_Medidas.% No Prazo por Grupo",
+              "nativeQueryRef": "% No Prazo por Grupo"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Previsões cumpridas no prazo, por grupo'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Só grupos com 10 ou mais previsões avaliadas. O total inclui todos.'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Tabela com dez grupos. O percentual cumprido no prazo vai de 0% a 72,7%, com total de 14,6%.'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "363b485a02dc2eb479ba",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dObra"
+              }
+            },
+            "Property": "transmissora"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "a99bb4f6ed0c05821c04",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "% No Prazo por Grupo"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

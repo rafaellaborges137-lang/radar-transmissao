@@ -45,8 +45,8 @@ def main():
     linha = lambda pergunta, simples, modelo, ganho: [pergunta, len(treino), len(teste), round(simples, 3), round(modelo, 3),
                                                     *np.percentile(ganho, [2.5, 97.5]).round(3)]
     t = pd.DataFrame([
-        linha("Erro medio em dias (menor e melhor)", np.abs(y_dias).mean(), np.abs(y_dias - p_dias).mean(), ganho_dias),
-        linha("Acerto em ordenar adiamentos, AUC (maior e melhor)", roc_auc_score(y_adiou, regra), roc_auc_score(y_adiou, p_adiou), ganho_auc),
+        linha("Erro médio em dias (menor é melhor)", np.abs(y_dias).mean(), np.abs(y_dias - p_dias).mean(), ganho_dias),
+        linha("Acerto em ordenar adiamentos, AUC (maior é melhor)", roc_auc_score(y_adiou, regra), roc_auc_score(y_adiou, p_adiou), ganho_auc),
     ], columns=["pergunta", "n_treino", "n_teste", "regra_simples", "modelo", "ganho_min", "ganho_max"])
     t.to_csv(OURO / "experimento_modelo.csv", index=False)
     print(t.to_string(index=False))

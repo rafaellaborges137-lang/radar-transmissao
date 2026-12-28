@@ -1,0 +1,58 @@
+table dCalendario
+	lineageTag: 02de6cc9-6033-42ae-b7f4-7e7443992047
+	dataCategory: Time
+
+	column data
+		dataType: dateTime
+		isUnique
+		isKey
+		formatString: Short Date
+		lineageTag: c762a84d-547a-47e2-91bd-42ce39b782fe
+		sourceColumn: data
+
+	column ano
+		dataType: int64
+		lineageTag: c8f45626-e325-4988-8b6f-ebef8c4834be
+		summarizeBy: none
+		sourceColumn: ano
+
+	column mes_num
+		dataType: int64
+		lineageTag: 1991bce1-1129-4f6f-ab93-e37d80d28268
+		summarizeBy: none
+		sourceColumn: mes_num
+
+	column mes
+		dataType: string
+		lineageTag: 6fba501c-6e79-4146-a39a-1def2971d376
+		sourceColumn: mes
+		sortByColumn: mes_num
+
+	column ano_mes
+		dataType: string
+		lineageTag: 5b0d799f-614b-40e3-a348-03f334184ebb
+		sourceColumn: ano_mes
+
+	column trimestre
+		dataType: string
+		lineageTag: fa54425e-bfe1-4a5e-ae7f-6888464e4232
+		sourceColumn: trimestre
+
+	partition dCalendario = m
+		mode: import
+		source =
+				let
+				    Arquivo = Csv.Document(File.Contents(PastaDados & "dCalendario.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Arquivo, [PromoteAllScalars = true]),
+				    Vazios = Table.ReplaceValue(Cabecalho, "", null, Replacer.ReplaceValue, Table.ColumnNames(Cabecalho)),
+				    Tipos = Table.TransformColumnTypes(Vazios, {
+				        {"data", type date},
+				        {"ano", Int64.Type},
+				        {"mes_num", Int64.Type},
+				        {"mes", type text},
+				        {"ano_mes", type text},
+				        {"trimestre", type text}
+				    }, "en-US")
+				in
+				    Tipos
+

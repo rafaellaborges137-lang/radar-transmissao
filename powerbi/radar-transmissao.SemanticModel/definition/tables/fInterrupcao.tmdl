@@ -1,0 +1,71 @@
+table fInterrupcao
+	lineageTag: 5fa2fc5f-a901-4060-8a43-a11940f6bd37
+
+	column cod_perturbacao
+		dataType: string
+		lineageTag: 5a873daf-71ff-4591-b7ef-d5d7e1a33c56
+		sourceColumn: cod_perturbacao
+
+	column data
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 3a23ee31-e7e6-4f57-885d-b01f986cb6ea
+		sourceColumn: data
+
+	column hora
+		dataType: int64
+		lineageTag: b2a8e5bb-fc32-4685-8626-cb9223950142
+		summarizeBy: none
+		sourceColumn: hora
+
+	column uf
+		dataType: string
+		lineageTag: 605ca46d-fd0e-41b4-84a7-9beae7ffc544
+		sourceColumn: uf
+
+	column agente
+		dataType: string
+		lineageTag: f6607953-f853-4341-9ea0-8479659372bc
+		sourceColumn: agente
+
+	column mw
+		dataType: double
+		lineageTag: 4acd8157-e4c6-4c9a-89b7-3c89f46bc086
+		sourceColumn: mw
+
+	column minutos
+		dataType: double
+		lineageTag: 0bb536eb-8678-4815-9df7-e871155a6337
+		sourceColumn: minutos
+
+	column mwh
+		dataType: double
+		lineageTag: aa159e8b-7d71-4875-8e4b-0fe91195a5eb
+		sourceColumn: mwh
+
+	column rede_basica
+		dataType: string
+		lineageTag: 67e1d102-5e4a-4b0a-aacd-2bf700b8b86a
+		sourceColumn: rede_basica
+
+	partition fInterrupcao = m
+		mode: import
+		source =
+				let
+				    Arquivo = Csv.Document(File.Contents(PastaDados & "fInterrupcao.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Arquivo, [PromoteAllScalars = true]),
+				    Vazios = Table.ReplaceValue(Cabecalho, "", null, Replacer.ReplaceValue, Table.ColumnNames(Cabecalho)),
+				    Tipos = Table.TransformColumnTypes(Vazios, {
+				        {"cod_perturbacao", type text},
+				        {"data", type date},
+				        {"hora", Int64.Type},
+				        {"uf", type text},
+				        {"agente", type text},
+				        {"mw", type number},
+				        {"minutos", type number},
+				        {"mwh", type number},
+				        {"rede_basica", type text}
+				    }, "en-US")
+				in
+				    Tipos
+

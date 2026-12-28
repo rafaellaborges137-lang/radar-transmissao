@@ -1,0 +1,40 @@
+table fCurva
+	lineageTag: f2d5ac80-4a39-4d86-8241-714394f4adc5
+
+	column dias_apos_prometido
+		dataType: int64
+		lineageTag: f773af29-c6cd-432b-9da4-8395e2f93390
+		summarizeBy: none
+		sourceColumn: dias_apos_prometido
+
+	column chance
+		dataType: double
+		lineageTag: 6f58a912-5730-48f2-ae1b-3a3ba7cb305d
+		sourceColumn: chance
+
+	column margem_min
+		dataType: double
+		lineageTag: 98c9de32-7992-4dd1-a6b1-6448d14a9211
+		sourceColumn: margem_min
+
+	column margem_max
+		dataType: double
+		lineageTag: a33914be-b882-4785-b87b-170fc8ef28c2
+		sourceColumn: margem_max
+
+	partition fCurva = m
+		mode: import
+		source =
+				let
+				    Arquivo = Csv.Document(File.Contents(PastaDados & "fCurva.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Arquivo, [PromoteAllScalars = true]),
+				    Vazios = Table.ReplaceValue(Cabecalho, "", null, Replacer.ReplaceValue, Table.ColumnNames(Cabecalho)),
+				    Tipos = Table.TransformColumnTypes(Vazios, {
+				        {"dias_apos_prometido", Int64.Type},
+				        {"chance", type number},
+				        {"margem_min", type number},
+				        {"margem_max", type number}
+				    }, "en-US")
+				in
+				    Tipos
+

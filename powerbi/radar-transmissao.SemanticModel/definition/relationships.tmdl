@@ -1,0 +1,20 @@
+relationship fPrevisao_dEdicao
+	fromColumn: fPrevisao.edicao
+	toColumn: dEdicao.edicao
+
+relationship fPanorama_dEdicao
+	fromColumn: fPanorama.edicao
+	toColumn: dEdicao.edicao
+
+relationship fPrevisao_dObra
+	fromColumn: fPrevisao.obra
+	toColumn: dObra.obra
+
+relationship fInterrupcao_dEstado
+	fromColumn: fInterrupcao.uf
+	toColumn: dEstado.uf
+
+relationship fInterrupcao_dCalendario
+	fromColumn: fInterrupcao.data
+	toColumn: dCalendario.data
+

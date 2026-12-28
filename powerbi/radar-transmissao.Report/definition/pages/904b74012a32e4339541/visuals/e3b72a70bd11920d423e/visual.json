@@ -1,0 +1,180 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "e3b72a70bd11920d423e",
+  "position": {
+    "x": 10.291629675538953,
+    "y": 0,
+    "z": 0,
+    "height": 539.28139499824113,
+    "width": 1212.3539757784888,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dEdicao"
+                    }
+                  },
+                  "Property": "rotulo"
+                }
+              },
+              "queryRef": "dEdicao.rotulo",
+              "nativeQueryRef": "rotulo",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "% No Prazo Transmissora"
+                }
+              },
+              "queryRef": "_Medidas.% No Prazo Transmissora",
+              "nativeQueryRef": "% No Prazo Transmissora"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "% No Prazo SFT"
+                }
+              },
+              "queryRef": "_Medidas.% No Prazo SFT",
+              "nativeQueryRef": "% No Prazo SFT"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'As datas da SFT costumam ser mais tardias, o que ajuda a cumpri-las.'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Previsões cumpridas no prazo, por edição'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Gráfico de colunas com cinco edições. As transmissoras cumpriram de 5,1% a 25,0% das previsões e a SFT, de 33,3% a 55,1%.'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "790ff18ae00ad0317e44",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "% No Prazo Transmissora"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "453ac410c69a8cd5ae60",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "% No Prazo SFT"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "6508845045c5dd8b3623",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dEdicao"
+              }
+            },
+            "Property": "rotulo"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}

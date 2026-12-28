@@ -1,0 +1,34 @@
+table dEstado
+	lineageTag: feb41fcc-2cea-4b74-94f5-fdf5aaa6891d
+
+	column uf
+		dataType: string
+		lineageTag: 42311132-6ea4-4407-a2d8-025932d45860
+		sourceColumn: uf
+
+	column estado
+		dataType: string
+		lineageTag: b31315cb-bc3f-4bd4-a14a-99a116e3f762
+		dataCategory: StateOrProvince
+		sourceColumn: estado
+
+	column regiao
+		dataType: string
+		lineageTag: bca10286-737c-421b-ac8a-025e72cbd0db
+		sourceColumn: regiao
+
+	partition dEstado = m
+		mode: import
+		source =
+				let
+				    Arquivo = Csv.Document(File.Contents(PastaDados & "dEstado.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Arquivo, [PromoteAllScalars = true]),
+				    Vazios = Table.ReplaceValue(Cabecalho, "", null, Replacer.ReplaceValue, Table.ColumnNames(Cabecalho)),
+				    Tipos = Table.TransformColumnTypes(Vazios, {
+				        {"uf", type text},
+				        {"estado", type text},
+				        {"regiao", type text}
+				    }, "en-US")
+				in
+				    Tipos
+

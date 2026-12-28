@@ -1,0 +1,29 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: pt-BR
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["MCP-PBIModeling","DevMode"]
+
+ref table fPrevisao
+ref table fInterrupcao
+ref table fPanorama
+ref table fCurva
+ref table dObra
+ref table dEdicao
+ref table dEstado
+ref table dCalendario
+ref table experimento_modelo
+ref table _Medidas
+ref table Comparação
+ref table Métrica
+
+ref cultureInfo pt-BR
+

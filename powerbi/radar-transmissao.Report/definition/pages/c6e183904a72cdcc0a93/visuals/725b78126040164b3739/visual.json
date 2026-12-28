@@ -1,0 +1,127 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "725b78126040164b3739",
+  "position": {
+    "x": 10.291629675538953,
+    "y": 0,
+    "z": 0,
+    "height": 292.28228278530628,
+    "width": 1889.5432084289519,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "% Obras com Atraso"
+                }
+              },
+              "queryRef": "_Medidas.% Obras com Atraso",
+              "nativeQueryRef": "% Obras com Atraso"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Variação do Atraso (p.p.)"
+                }
+              },
+              "queryRef": "_Medidas.Variação do Atraso (p.p.)",
+              "nativeQueryRef": "Variação do Atraso (p.p.)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Obras Monitoradas"
+                }
+              },
+              "queryRef": "_Medidas.Obras Monitoradas",
+              "nativeQueryRef": "Obras Monitoradas"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Três indicadores da edição de setembro de 2026: 26,45% das obras com atraso, alta de 1,72 ponto percentual sobre a edição anterior e 760 obras monitoradas.'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "04bea7d094dbbe267e0c",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "% Obras com Atraso"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "0e88b4b3d2163385d49c",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Variação do Atraso (p.p.)"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "63528a4ce81089099b63",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Obras Monitoradas"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

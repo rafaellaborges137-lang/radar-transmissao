@@ -94,6 +94,14 @@ IF (
     RANKX ( ALLSELECTED ( fInterrupcao[cod_perturbacao] ), [Carga Cortada (MW)],, DESC )
 )
 
+// ---------- 5 Detalhe da obra ----------
+// As datas viram numero para o grafico de linhas. Formato dinamico: dd/mm/yyyy.
+Data da Transmissora = IF ( HASONEVALUE ( dObra[obra] ), INT ( MAX ( fPrevisao[dt_transm] ) ) )
+
+Data da SFT = IF ( HASONEVALUE ( dObra[obra] ), INT ( MAX ( fPrevisao[dt_sft] ) ) )
+
+Prazo Legal = IF ( HASONEVALUE ( dObra[obra] ) && NOT ISEMPTY ( fPrevisao ), INT ( MAX ( dObra[dt_legal] ) ) )
+
 // ---------- Grupo de calculo "Comparação", coluna "Período" ----------
 // Modelagem > Grupo de calculo. Use so em visuais filtrados pelo dCalendario.
 // Item "Atual":

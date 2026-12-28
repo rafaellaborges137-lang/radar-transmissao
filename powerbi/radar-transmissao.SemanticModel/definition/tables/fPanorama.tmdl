@@ -1,0 +1,33 @@
+table fPanorama
+	lineageTag: 1f872c9f-9276-484e-ae61-e845aa9f2c91
+
+	column edicao
+		dataType: string
+		lineageTag: 0ff76511-0a21-4440-a9e1-c0d4cce41003
+		sourceColumn: edicao
+
+	column obras_monitoradas
+		dataType: int64
+		lineageTag: 1fdd4b38-e83e-4616-a396-4496dc65006d
+		sourceColumn: obras_monitoradas
+
+	column obras_com_atraso
+		dataType: int64
+		lineageTag: 9c0cd4d5-d810-48c9-894d-b845dea5085d
+		sourceColumn: obras_com_atraso
+
+	partition fPanorama = m
+		mode: import
+		source =
+				let
+				    Arquivo = Csv.Document(File.Contents(PastaDados & "fPanorama.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Arquivo, [PromoteAllScalars = true]),
+				    Vazios = Table.ReplaceValue(Cabecalho, "", null, Replacer.ReplaceValue, Table.ColumnNames(Cabecalho)),
+				    Tipos = Table.TransformColumnTypes(Vazios, {
+				        {"edicao", type text},
+				        {"obras_monitoradas", Int64.Type},
+				        {"obras_com_atraso", Int64.Type}
+				    }, "en-US")
+				in
+				    Tipos
+

@@ -1,0 +1,143 @@
+table fPrevisao
+	lineageTag: 96e3ab93-25b4-48dc-bcc4-f5c588f97f9d
+
+	column edicao
+		dataType: string
+		lineageTag: 79517077-34b9-46b1-8a6c-55ebeca90ae1
+		sourceColumn: edicao
+
+	column obra
+		dataType: string
+		lineageTag: 89da05b9-4a47-43bf-8e06-24ace16641fc
+		sourceColumn: obra
+
+	column dt_transm
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 267fce11-75aa-45f8-8fe8-41327c48fdfa
+		sourceColumn: dt_transm
+
+	column dt_sft
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 91d76126-c335-4a44-9c0d-14b1f25533aa
+		sourceColumn: dt_sft
+
+	column avanco_pct
+		dataType: int64
+		lineageTag: e74f8406-f2cf-4ffe-bffb-119f0703b9ef
+		sourceColumn: avanco_pct
+
+	column aberta
+		dataType: int64
+		lineageTag: 0592824f-ba4a-41ee-8a15-3bf55abfbcd4
+		sourceColumn: aberta
+
+	column dias_ate_prazo
+		dataType: int64
+		lineageTag: 7c907ec9-308d-44b5-8ca5-d07d01e80cd6
+		sourceColumn: dias_ate_prazo
+
+	column faixa_prazo
+		dataType: string
+		lineageTag: 575e50b5-91a6-43f5-bf0b-93094aef2777
+		sourceColumn: faixa_prazo
+
+	column avaliavel_transm
+		dataType: int64
+		lineageTag: 402fd99e-1e6b-4bdf-a6df-46355dd6247c
+		sourceColumn: avaliavel_transm
+
+	column no_prazo_transm
+		dataType: int64
+		lineageTag: 1ed44895-eb90-4bc8-823f-ee6ac02f484e
+		sourceColumn: no_prazo_transm
+
+	column erro_dias_transm
+		dataType: int64
+		lineageTag: c9824686-99bd-4ebe-bab9-788bcb4f18b6
+		sourceColumn: erro_dias_transm
+
+	column avaliavel_sft
+		dataType: int64
+		lineageTag: 1409189b-a328-4baa-ba93-32b5c70ac668
+		sourceColumn: avaliavel_sft
+
+	column no_prazo_sft
+		dataType: int64
+		lineageTag: 7f29c9a4-134a-4d0f-bc03-d1b755269b84
+		sourceColumn: no_prazo_sft
+
+	column erro_dias_sft
+		dataType: int64
+		lineageTag: e4b1ac4d-4fe0-40ff-9e8c-88d49c944b72
+		sourceColumn: erro_dias_sft
+
+	column tem_edicao_seguinte
+		dataType: int64
+		lineageTag: 72f66262-7eb7-46c0-9a1d-2fc5b476421d
+		sourceColumn: tem_edicao_seguinte
+
+	column adiou_transm
+		dataType: int64
+		lineageTag: 2a58ee5b-fb34-4ffb-82dc-83bc9752b43d
+		sourceColumn: adiou_transm
+
+	column antecipou_transm
+		dataType: int64
+		lineageTag: 999db884-fe3b-49fc-bfbe-73b01257db25
+		sourceColumn: antecipou_transm
+
+	column mudou_dias_transm
+		dataType: int64
+		lineageTag: f4a323ae-6519-45d8-913f-4ca8b279631b
+		sourceColumn: mudou_dias_transm
+
+	column adiou_sft
+		dataType: int64
+		lineageTag: 4633a1a7-fd48-472a-8216-ec46715327e6
+		sourceColumn: adiou_sft
+
+	column antecipou_sft
+		dataType: int64
+		lineageTag: 06169317-7f7a-457b-83b4-23e6a1ffbd74
+		sourceColumn: antecipou_sft
+
+	column mudou_dias_sft
+		dataType: int64
+		lineageTag: 57fe98bb-9d1b-4297-b671-dcef209ee529
+		sourceColumn: mudou_dias_sft
+
+	partition fPrevisao = m
+		mode: import
+		source =
+				let
+				    Arquivo = Csv.Document(File.Contents(PastaDados & "fPrevisao.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Arquivo, [PromoteAllScalars = true]),
+				    Vazios = Table.ReplaceValue(Cabecalho, "", null, Replacer.ReplaceValue, Table.ColumnNames(Cabecalho)),
+				    Tipos = Table.TransformColumnTypes(Vazios, {
+				        {"edicao", type text},
+				        {"obra", type text},
+				        {"dt_transm", type date},
+				        {"dt_sft", type date},
+				        {"avanco_pct", Int64.Type},
+				        {"aberta", Int64.Type},
+				        {"dias_ate_prazo", Int64.Type},
+				        {"faixa_prazo", type text},
+				        {"avaliavel_transm", Int64.Type},
+				        {"no_prazo_transm", Int64.Type},
+				        {"erro_dias_transm", Int64.Type},
+				        {"avaliavel_sft", Int64.Type},
+				        {"no_prazo_sft", Int64.Type},
+				        {"erro_dias_sft", Int64.Type},
+				        {"tem_edicao_seguinte", Int64.Type},
+				        {"adiou_transm", Int64.Type},
+				        {"antecipou_transm", Int64.Type},
+				        {"mudou_dias_transm", Int64.Type},
+				        {"adiou_sft", Int64.Type},
+				        {"antecipou_sft", Int64.Type},
+				        {"mudou_dias_sft", Int64.Type}
+				    }, "en-US")
+				in
+				    Tipos
+

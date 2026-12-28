@@ -1,0 +1,57 @@
+table experimento_modelo
+	lineageTag: a8fd0887-637d-41c7-8378-2c0c6443b903
+
+	column pergunta
+		dataType: string
+		lineageTag: 988e2a2c-f044-470c-9685-8f8b6af077a6
+		sourceColumn: pergunta
+
+	column n_treino
+		dataType: int64
+		lineageTag: cd2f561d-e791-41c8-b847-e821b6a9227f
+		sourceColumn: n_treino
+
+	column n_teste
+		dataType: int64
+		lineageTag: 15831610-58b0-4fd3-b77f-ed3d207cb2c4
+		sourceColumn: n_teste
+
+	column regra_simples
+		dataType: double
+		lineageTag: 83e14404-58cc-4af4-bbd8-0e2a5db4a12c
+		sourceColumn: regra_simples
+
+	column modelo
+		dataType: double
+		lineageTag: 0630c227-1048-4c64-9c03-0bbdeccbab79
+		sourceColumn: modelo
+
+	column ganho_min
+		dataType: double
+		lineageTag: 23c21547-1706-4600-9b85-bb6b0cee4015
+		sourceColumn: ganho_min
+
+	column ganho_max
+		dataType: double
+		lineageTag: 8edce06a-f820-4161-8ff1-b8c0810d2e0e
+		sourceColumn: ganho_max
+
+	partition experimento_modelo = m
+		mode: import
+		source =
+				let
+				    Arquivo = Csv.Document(File.Contents(PastaDados & "experimento_modelo.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Arquivo, [PromoteAllScalars = true]),
+				    Vazios = Table.ReplaceValue(Cabecalho, "", null, Replacer.ReplaceValue, Table.ColumnNames(Cabecalho)),
+				    Tipos = Table.TransformColumnTypes(Vazios, {
+				        {"pergunta", type text},
+				        {"n_treino", Int64.Type},
+				        {"n_teste", Int64.Type},
+				        {"regra_simples", type number},
+				        {"modelo", type number},
+				        {"ganho_min", type number},
+				        {"ganho_max", type number}
+				    }, "en-US")
+				in
+				    Tipos
+

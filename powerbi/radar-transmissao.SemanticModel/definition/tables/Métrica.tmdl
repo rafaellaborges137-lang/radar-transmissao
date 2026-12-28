@@ -1,0 +1,45 @@
+table Métrica
+	lineageTag: f539f6f0-234c-44c4-9a90-e3ac0ef3b526
+
+	column 'Métrica Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a8b3a6aa-5363-43f2-83bb-a75abe6f8fdf
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+	column 'Métrica Fields'
+		dataType: string
+		isHidden
+		lineageTag: 36f36c89-5102-42f1-b908-a34a47180564
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Métrica Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+	column Métrica
+		dataType: string
+		lineageTag: d462cd10-2312-4f8f-a94d-dc90f6f73134
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Métrica Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Métrica Fields'
+
+	partition Métrica = calculated
+		mode: import
+		source =
+				{
+				    ("Carga Cortada (MW)", NAMEOF('_Medidas'[Carga Cortada (MW)]), 0),
+				    ("Energia Não Suprida (MWh)", NAMEOF('_Medidas'[Energia Não Suprida (MWh)]), 1),
+				    ("Tempo Médio (min)", NAMEOF('_Medidas'[Tempo Médio (min)]), 2),
+				    ("Ocorrências", NAMEOF('_Medidas'[Ocorrências]), 3)
+				}
+

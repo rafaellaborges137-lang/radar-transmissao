@@ -1,0 +1,33 @@
+table Comparação
+	lineageTag: efbbd451-0658-477e-bc7c-89288fbcaa1c
+
+	/// Use só em visuais filtrados pelo dCalendario.
+	calculationGroup
+
+		calculationItem Atual = SELECTEDMEASURE ()
+
+		calculationItem 'Ano anterior' = CALCULATE ( SELECTEDMEASURE (), SAMEPERIODLASTYEAR ( dCalendario[data] ) )
+
+		calculationItem 'Variação %' =
+				VAR Atual = SELECTEDMEASURE ()
+				VAR Anterior = CALCULATE ( SELECTEDMEASURE (), SAMEPERIODLASTYEAR ( dCalendario[data] ) )
+				RETURN DIVIDE ( Atual - Anterior, Anterior )
+
+			formatStringDefinition = "0.0%"
+
+	column Período
+		dataType: string
+		lineageTag: 4d31a22e-e1bf-43d1-8067-68a073f9549a
+		summarizeBy: none
+		sourceColumn: Name
+		sortByColumn: Ordinal
+
+	column Ordinal
+		dataType: int64
+		isHidden
+		lineageTag: 78a97aac-8bc8-4654-9cb9-dffd3b9852b2
+		summarizeBy: none
+		sourceColumn: Ordinal
+
+	partition Partition_Comparação = calculationGroup
+

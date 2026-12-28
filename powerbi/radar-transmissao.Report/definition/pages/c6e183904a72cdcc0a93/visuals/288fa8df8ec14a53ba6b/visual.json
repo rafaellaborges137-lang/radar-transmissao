@@ -1,0 +1,158 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "288fa8df8ec14a53ba6b",
+  "position": {
+    "x": 10.291629675538953,
+    "y": 302.57391246084524,
+    "z": 1,
+    "height": 778.04720347074488,
+    "width": 1889.5432084289519,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dEdicao"
+                    }
+                  },
+                  "Property": "rotulo"
+                }
+              },
+              "queryRef": "dEdicao.rotulo",
+              "nativeQueryRef": "rotulo",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "% Obras com Atraso"
+                }
+              },
+              "queryRef": "_Medidas.% Obras com Atraso",
+              "nativeQueryRef": "% Obras com Atraso"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "lineStyles": [
+        {
+          "properties": {
+            "lineChartType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'linear'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Gráfico de linha com o percentual de obras com atraso em sete edições, de 16,69% em março de 2025 a 26,45% em setembro de 2026.'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Obras com atraso por edição do relatório'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Percentual das obras monitoradas. O eixo começa em 16%.'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "08f6588018552539ba96",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "% Obras com Atraso"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "9fa08461d1dd7c60207a",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dEdicao"
+              }
+            },
+            "Property": "rotulo"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}

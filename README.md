@@ -50,6 +50,8 @@ python src/4_validar.py
 
 A montagem do painel está em `powerbi/GUIA_DE_MONTAGEM.md`.
 
+Para abrir o painel pronto, use `powerbi/radar-transmissao.pbip` no Power BI Desktop. Em **Transformar dados > Editar parâmetros**, troque `PastaDados` pelo caminho da sua pasta `dados/ouro`, com barra no final, e clique em **Atualizar**.
+
 ## Fontes
 
 - ANEEL, Relatório de Acompanhamento Diferenciado da Expansão da Transmissão, sete edições (mar/2025 a set/2026)

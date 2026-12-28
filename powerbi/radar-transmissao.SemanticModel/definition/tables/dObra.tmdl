@@ -1,0 +1,53 @@
+table dObra
+	lineageTag: 6e808604-53ed-42d4-b890-2441a7d975fe
+
+	column obra
+		dataType: string
+		lineageTag: 76886343-be19-4ba9-aeb4-96afa2e25577
+		sourceColumn: obra
+
+	column transmissora
+		dataType: string
+		lineageTag: 76aa1300-9b44-4b71-b5a4-40f7a508e4a4
+		sourceColumn: transmissora
+
+	column tipo
+		dataType: string
+		lineageTag: d3c44d2f-0be1-4ba8-bd81-48a47c420d2a
+		sourceColumn: tipo
+
+	column dt_legal
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: e2765db8-435e-4b0e-b7b4-89d445f9c461
+		sourceColumn: dt_legal
+
+	column dt_real
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: d20aec7b-cbf3-4d4d-9423-0a38b3eac069
+		sourceColumn: dt_real
+
+	column situacao
+		dataType: string
+		lineageTag: da9e5a79-2c1e-4345-b3eb-c0413bf9cfd8
+		sourceColumn: situacao
+
+	partition dObra = m
+		mode: import
+		source =
+				let
+				    Arquivo = Csv.Document(File.Contents(PastaDados & "dObra.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Arquivo, [PromoteAllScalars = true]),
+				    Vazios = Table.ReplaceValue(Cabecalho, "", null, Replacer.ReplaceValue, Table.ColumnNames(Cabecalho)),
+				    Tipos = Table.TransformColumnTypes(Vazios, {
+				        {"obra", type text},
+				        {"transmissora", type text},
+				        {"tipo", type text},
+				        {"dt_legal", type date},
+				        {"dt_real", type date},
+				        {"situacao", type text}
+				    }, "en-US")
+				in
+				    Tipos
+

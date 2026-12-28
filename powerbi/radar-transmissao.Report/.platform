@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "radar-transmissao"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "b3394c97-e3d0-466e-96c6-cc7b9b414df7"
+  }
+}

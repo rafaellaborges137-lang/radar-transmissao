@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.2.0/schema.json",
+  "name": "c6e183904a72cdcc0a93",
+  "displayName": "Panorama",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920
+}

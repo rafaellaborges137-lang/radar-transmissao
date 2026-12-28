@@ -1,0 +1,193 @@
+/// Guarda as medidas do painel.
+table _Medidas
+	lineageTag: 5474a8a8-e6e9-4010-9150-2657ad9106ae
+
+	measure '% Obras com Atraso' =
+			VAR UltimaEdicao = MAX ( dEdicao[ordem] )
+			RETURN
+			    CALCULATE (
+			        DIVIDE ( SUM ( fPanorama[obras_com_atraso] ), SUM ( fPanorama[obras_monitoradas] ) ),
+			        dEdicao[ordem] = UltimaEdicao
+			    )
+		formatString: 0.00%
+		displayFolder: 1 Panorama
+		lineageTag: 8c5d90fa-fa40-4e47-a4f6-915747f9feff
+
+	measure 'Variação do Atraso (p.p.)' =
+			VAR UltimaEdicao = MAX ( dEdicao[ordem] )
+			VAR Atual = [% Obras com Atraso]
+			VAR Anterior =
+			    CALCULATE ( [% Obras com Atraso], REMOVEFILTERS ( dEdicao ), dEdicao[ordem] = UltimaEdicao - 1 )
+			RETURN
+			    IF ( NOT ISBLANK ( Anterior ), ( Atual - Anterior ) * 100 )
+		formatString: 0.00
+		displayFolder: 1 Panorama
+		lineageTag: 51f9e170-d51d-4718-a151-16eb267585f0
+
+	measure 'Obras Monitoradas' =
+			VAR UltimaEdicao = MAX ( dEdicao[ordem] )
+			RETURN
+			    CALCULATE ( SUM ( fPanorama[obras_monitoradas] ), dEdicao[ordem] = UltimaEdicao )
+		formatString: #,0
+		displayFolder: 1 Panorama
+		lineageTag: d6da7be3-f0a7-4a09-8178-d9a9199e2e91
+
+	measure 'Avaliadas Transmissora' = CALCULATE ( COUNTROWS ( fPrevisao ), fPrevisao[avaliavel_transm] = 1 )
+		formatString: #,0
+		displayFolder: 2 Confiabilidade
+		lineageTag: 4cf74f85-20b9-4f94-8ded-b567062b0e21
+
+	measure 'Avaliadas SFT' = CALCULATE ( COUNTROWS ( fPrevisao ), fPrevisao[avaliavel_sft] = 1 )
+		formatString: #,0
+		displayFolder: 2 Confiabilidade
+		lineageTag: 118ac513-6d6b-4f5a-9864-db5565cc95b1
+
+	measure '% No Prazo Transmissora' =
+			DIVIDE (
+			    CALCULATE ( COUNTROWS ( fPrevisao ), fPrevisao[no_prazo_transm] = 1 ) + 0,
+			    [Avaliadas Transmissora]
+			)
+		formatString: 0.0%
+		displayFolder: 2 Confiabilidade
+		lineageTag: 015af8f5-aae8-4741-8fca-78f9155b86f9
+
+	measure '% No Prazo SFT' =
+			DIVIDE (
+			    CALCULATE ( COUNTROWS ( fPrevisao ), fPrevisao[no_prazo_sft] = 1 ) + 0,
+			    [Avaliadas SFT]
+			)
+		formatString: 0.0%
+		displayFolder: 2 Confiabilidade
+		lineageTag: 6b933f61-5536-4895-947b-cb9d06020e94
+
+	measure 'Diferença SFT (p.p.)' = ( [% No Prazo SFT] - [% No Prazo Transmissora] ) * 100
+		formatString: 0.0
+		displayFolder: 2 Confiabilidade
+		lineageTag: 13b5e39e-7f90-45fb-8fbc-fed9a4feae98
+
+	/// Só mostra o percentual quando há pelo menos 10 previsões avaliadas.
+	measure '% No Prazo por Grupo' = IF ( [Avaliadas Transmissora] >= 10, [% No Prazo Transmissora] )
+		formatString: 0.0%
+		displayFolder: 2 Confiabilidade
+		lineageTag: cdfdb563-4c88-4304-882d-0be479c1ee45
+
+	measure 'Chance de Estar Pronta' = MAX ( fCurva[chance] )
+		formatString: 0%
+		displayFolder: 2 Confiabilidade
+		lineageTag: fed561b8-264c-4574-a100-8d64b1d3d715
+
+	measure 'Margem Mínima' = MAX ( fCurva[margem_min] )
+		formatString: 0%
+		displayFolder: 2 Confiabilidade
+		lineageTag: 58dbc385-789c-47ec-a7c9-638715a470d0
+
+	measure 'Margem Máxima' = MAX ( fCurva[margem_max] )
+		formatString: 0%
+		displayFolder: 2 Confiabilidade
+		lineageTag: 2273a010-04f2-4c38-9751-55007d1f3bbd
+
+	measure 'Obras no Radar' =
+			VAR UltimaEdicao = MAX ( dEdicao[ordem] )
+			RETURN
+			    CALCULATE (
+			        DISTINCTCOUNT ( fPrevisao[obra] ),
+			        dEdicao[ordem] = UltimaEdicao,
+			        fPrevisao[aberta] = 1,
+			        fPrevisao[faixa_prazo] = "Até 6 meses"
+			    )
+		formatString: #,0
+		displayFolder: 3 Radar
+		lineageTag: c60ab081-515e-4b1c-9aef-293c57862ff3
+
+	measure Comparações = CALCULATE ( COUNTROWS ( fPrevisao ), fPrevisao[tem_edicao_seguinte] = 1 )
+		formatString: #,0
+		displayFolder: 3 Radar
+		lineageTag: fc856a7b-6f7d-4667-b0de-d9be2a980264
+
+	measure '% Adiadas' =
+			DIVIDE (
+			    CALCULATE ( COUNTROWS ( fPrevisao ), fPrevisao[tem_edicao_seguinte] = 1, fPrevisao[adiou_transm] = 1 ) + 0,
+			    [Comparações]
+			)
+		formatString: 0.0%
+		displayFolder: 3 Radar
+		lineageTag: c82fe801-f76d-433f-a036-8f42c58732f4
+
+	measure '% Antecipadas' =
+			DIVIDE (
+			    CALCULATE ( COUNTROWS ( fPrevisao ), fPrevisao[tem_edicao_seguinte] = 1, fPrevisao[antecipou_transm] = 1 ) + 0,
+			    [Comparações]
+			)
+		formatString: 0.0%
+		displayFolder: 3 Radar
+		lineageTag: 0448c498-702f-4f9a-9b26-e2d3162ff377
+
+	measure Ocorrências = DISTINCTCOUNT ( fInterrupcao[cod_perturbacao] )
+		formatString: #,0
+		displayFolder: 4 Interrupções
+		lineageTag: 67f94825-3f39-404d-b234-81bac6a21346
+
+	measure 'Carga Cortada (MW)' = SUM ( fInterrupcao[mw] )
+		formatString: #,0.0
+		displayFolder: 4 Interrupções
+		lineageTag: d08ea731-9650-4872-a7d8-51a539052082
+
+	measure 'Energia Não Suprida (MWh)' = SUM ( fInterrupcao[mwh] )
+		formatString: #,0.0
+		displayFolder: 4 Interrupções
+		lineageTag: 9bc85ee6-ba82-42a8-afc8-33bac4151c7d
+
+	measure 'Tempo Médio (min)' = DIVIDE ( SUMX ( fInterrupcao, fInterrupcao[mw] * fInterrupcao[minutos] ), [Carga Cortada (MW)] )
+		formatString: #,0.0
+		displayFolder: 4 Interrupções
+		lineageTag: 0335e183-24ad-4b27-bd9a-b72702a430fe
+
+	measure 'Maior Ocorrência (MW)' = MAXX ( VALUES ( fInterrupcao[cod_perturbacao] ), [Carga Cortada (MW)] )
+		formatString: #,0.0
+		displayFolder: 4 Interrupções
+		lineageTag: 5c9da92b-cc54-47e8-b26d-30e05cfc9980
+
+	measure 'Ranking da Ocorrência' =
+			IF (
+			    HASONEVALUE ( fInterrupcao[cod_perturbacao] ),
+			    RANKX ( ALLSELECTED ( fInterrupcao[cod_perturbacao] ), [Carga Cortada (MW)],, DESC )
+			)
+		formatString: 0
+		displayFolder: 4 Interrupções
+		lineageTag: 8591f039-d58b-4b1e-90b9-bb14ab03797c
+
+	/// Data prevista pela transmissora. Só aparece com uma obra escolhida.
+	measure 'Data da Transmissora' = IF ( HASONEVALUE ( dObra[obra] ), INT ( MAX ( fPrevisao[dt_transm] ) ) )
+		displayFolder: 5 Detalhe da obra
+		lineageTag: 8cf7ca45-0490-49bd-9593-0517ab3b3bc9
+
+		formatStringDefinition = """" & FORMAT ( SELECTEDMEASURE (), "dd/mm/yyyy" ) & """"
+
+	/// Data prevista pela SFT. Só aparece com uma obra escolhida.
+	measure 'Data da SFT' = IF ( HASONEVALUE ( dObra[obra] ), INT ( MAX ( fPrevisao[dt_sft] ) ) )
+		displayFolder: 5 Detalhe da obra
+		lineageTag: abe493f3-66b8-459e-9bb9-421410c65a2f
+
+		formatStringDefinition = """" & FORMAT ( SELECTEDMEASURE (), "dd/mm/yyyy" ) & """"
+
+	/// Prazo legal da obra, repetido nas edições em que ela aparece.
+	measure 'Prazo Legal' = IF ( HASONEVALUE ( dObra[obra] ) && NOT ISEMPTY ( fPrevisao ), INT ( MAX ( dObra[dt_legal] ) ) )
+		displayFolder: 5 Detalhe da obra
+		lineageTag: f5575562-fb3b-447e-a85b-763598ec364f
+
+		formatStringDefinition = """" & FORMAT ( SELECTEDMEASURE (), "dd/mm/yyyy" ) & """"
+
+	column Coluna
+		dataType: string
+		isHidden
+		lineageTag: d3c0ff1c-343b-4b7c-af05-d8002e7591ab
+		sourceColumn: Coluna
+
+	partition _Medidas = m
+		mode: import
+		source =
+				let
+				    Fonte = #table(type table [Coluna = text], {})
+				in
+				    Fonte
+

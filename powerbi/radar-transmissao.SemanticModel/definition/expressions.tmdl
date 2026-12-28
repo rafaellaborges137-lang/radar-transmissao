@@ -1,0 +1,4 @@
+/// Pasta das tabelas do projeto, terminando em barra.
+expression PastaDados = "C:\projetos\radar-transmissao\dados\ouro\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: bdec2fe5-0f57-4d0e-9f98-2e466f96c73a
+
