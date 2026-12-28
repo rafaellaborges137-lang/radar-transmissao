@@ -2,7 +2,145 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.2.0/schema.json",
   "name": "c6e183904a72cdcc0a93",
   "displayName": "Panorama",
-  "displayOption": "FitToPage",
-  "height": 1080,
-  "width": 1920
+  "displayOption": "FitToWidth",
+  "height": 2602,
+  "width": 1600,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'fundo-panorama-novo.png'"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "ResourcePackageItem": {
+                    "PackageName": "RegisteredResources",
+                    "PackageType": 1,
+                    "ItemName": "fundo-panorama-novo.png"
+                  }
+                }
+              },
+              "scaling": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Fit'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspace": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#FFFFFF'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "288fa8df8ec14a53ba6b",
+      "target": "725b78126040164b3739",
+      "type": "NoFilter"
+    },
+    {
+      "source": "288fa8df8ec14a53ba6b",
+      "target": "40e249f4080989dfe55f",
+      "type": "NoFilter"
+    },
+    {
+      "source": "288fa8df8ec14a53ba6b",
+      "target": "bd4265d8c879d6a50653",
+      "type": "NoFilter"
+    },
+    {
+      "source": "288fa8df8ec14a53ba6b",
+      "target": "9b75b5181b9e4895ba41",
+      "type": "NoFilter"
+    },
+    {
+      "source": "288fa8df8ec14a53ba6b",
+      "target": "5fb1cda47ba36dd4dcf0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "288fa8df8ec14a53ba6b",
+      "target": "782be95d2506c5efe4ab",
+      "type": "NoFilter"
+    },
+    {
+      "source": "288fa8df8ec14a53ba6b",
+      "target": "6a9a8f4359b5ea666d68",
+      "type": "NoFilter"
+    },
+    {
+      "source": "d24aa1005d496dc5d04a",
+      "target": "725b78126040164b3739",
+      "type": "NoFilter"
+    },
+    {
+      "source": "d24aa1005d496dc5d04a",
+      "target": "40e249f4080989dfe55f",
+      "type": "NoFilter"
+    },
+    {
+      "source": "d24aa1005d496dc5d04a",
+      "target": "bd4265d8c879d6a50653",
+      "type": "NoFilter"
+    },
+    {
+      "source": "d24aa1005d496dc5d04a",
+      "target": "9b75b5181b9e4895ba41",
+      "type": "NoFilter"
+    },
+    {
+      "source": "d24aa1005d496dc5d04a",
+      "target": "5fb1cda47ba36dd4dcf0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "d24aa1005d496dc5d04a",
+      "target": "782be95d2506c5efe4ab",
+      "type": "NoFilter"
+    },
+    {
+      "source": "d24aa1005d496dc5d04a",
+      "target": "6a9a8f4359b5ea666d68",
+      "type": "NoFilter"
+    }
+  ]
 }

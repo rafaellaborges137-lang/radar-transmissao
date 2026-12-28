@@ -2,9 +2,9 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.2.0/schema.json",
   "name": "a768d50068e443288c84",
   "displayName": "Detalhe da obra",
-  "displayOption": "FitToPage",
-  "height": 1080,
-  "width": 1920,
+  "displayOption": "FitToWidth",
+  "height": 1348,
+  "width": 1600,
   "filterConfig": {
     "filters": [
       {
@@ -49,7 +49,7 @@
                     [
                       {
                         "Literal": {
-                          "Value": "'Obra 059'"
+                          "Value": "'Obra 035'"
                         }
                       }
                     ]
@@ -86,5 +86,98 @@
     ],
     "acceptsFilterContext": "None"
   },
-  "visibility": "HiddenInViewMode"
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'fundo-detalhe.png'"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "ResourcePackageItem": {
+                    "PackageName": "RegisteredResources",
+                    "PackageType": 1,
+                    "ItemName": "fundo-detalhe.png"
+                  }
+                }
+              },
+              "scaling": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Fit'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspace": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#FFFFFF'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visibility": "HiddenInViewMode",
+  "visualInteractions": [
+    {
+      "source": "fa7bc2a0112a622236dd",
+      "target": "5416a30baa425943a41f",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fa7bc2a0112a622236dd",
+      "target": "08d3a0dd3ccc80aafe34",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fa7bc2a0112a622236dd",
+      "target": "6b335f7964e05a0246f6",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fa7bc2a0112a622236dd",
+      "target": "be6c85e1b716b78ced7c",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fa7bc2a0112a622236dd",
+      "target": "43458f6ee8efbffeccab",
+      "type": "NoFilter"
+    }
+  ]
 }

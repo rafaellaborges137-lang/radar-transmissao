@@ -102,6 +102,31 @@ Data da SFT = IF ( HASONEVALUE ( dObra[obra] ), INT ( MAX ( fPrevisao[dt_sft] ) 
 
 Prazo Legal = IF ( HASONEVALUE ( dObra[obra] ) && NOT ISEMPTY ( fPrevisao ), INT ( MAX ( dObra[dt_legal] ) ) )
 
+// Apoio do grafico: folga para os rotulos nao encostarem nas linhas. Deixe as duas ocultas.
+Início do Eixo de Datas =
+VAR Datas =
+    UNION (
+        SELECTCOLUMNS ( VALUES ( dEdicao[edicao] ), "dt", [Data da Transmissora] ),
+        SELECTCOLUMNS ( VALUES ( dEdicao[edicao] ), "dt", [Data da SFT] ),
+        SELECTCOLUMNS ( VALUES ( dEdicao[edicao] ), "dt", [Prazo Legal] )
+    )
+VAR Menor = MINX ( Datas, [dt] )
+VAR Maior = MAXX ( Datas, [dt] )
+RETURN
+    IF ( NOT ISBLANK ( Menor ), INT ( Menor - MAX ( 10, 0.15 * ( Maior - Menor ) ) ) )
+
+Fim do Eixo de Datas =
+VAR Datas =
+    UNION (
+        SELECTCOLUMNS ( VALUES ( dEdicao[edicao] ), "dt", [Data da Transmissora] ),
+        SELECTCOLUMNS ( VALUES ( dEdicao[edicao] ), "dt", [Data da SFT] ),
+        SELECTCOLUMNS ( VALUES ( dEdicao[edicao] ), "dt", [Prazo Legal] )
+    )
+VAR Menor = MINX ( Datas, [dt] )
+VAR Maior = MAXX ( Datas, [dt] )
+RETURN
+    IF ( NOT ISBLANK ( Maior ), INT ( Maior + MAX ( 10, 0.15 * ( Maior - Menor ) ) ) )
+
 // ---------- Grupo de calculo "Comparação", coluna "Período" ----------
 // Modelagem > Grupo de calculo. Use so em visuais filtrados pelo dCalendario.
 // Item "Atual":

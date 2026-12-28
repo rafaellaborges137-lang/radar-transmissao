@@ -65,6 +65,36 @@
       "type": "RegisteredResources",
       "items": [
         {
+          "name": "fundo-confiabilidade.png",
+          "path": "fundo-confiabilidade.png",
+          "type": "Image"
+        },
+        {
+          "name": "fundo-detalhe.png",
+          "path": "fundo-detalhe.png",
+          "type": "Image"
+        },
+        {
+          "name": "fundo-interrupcoes.png",
+          "path": "fundo-interrupcoes.png",
+          "type": "Image"
+        },
+        {
+          "name": "fundo-metodo.png",
+          "path": "fundo-metodo.png",
+          "type": "Image"
+        },
+        {
+          "name": "fundo-panorama-novo.png",
+          "path": "fundo-panorama-novo.png",
+          "type": "Image"
+        },
+        {
+          "name": "fundo-radar.png",
+          "path": "fundo-radar.png",
+          "type": "Image"
+        },
+        {
           "name": "Radar_da_Transmissao6371154554626434.json",
           "path": "Radar_da_Transmissao6371154554626434.json",
           "type": "CustomTheme"

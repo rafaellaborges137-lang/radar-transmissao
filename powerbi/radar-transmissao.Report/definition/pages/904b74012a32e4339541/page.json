@@ -2,9 +2,9 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.2.0/schema.json",
   "name": "904b74012a32e4339541",
   "displayName": "Confiabilidade",
-  "displayOption": "FitToPage",
-  "height": 1080,
-  "width": 1920,
+  "displayOption": "FitToWidth",
+  "height": 2178,
+  "width": 1600,
   "filterConfig": {
     "filters": [
       {
@@ -57,5 +57,118 @@
         "howCreated": "User"
       }
     ]
-  }
+  },
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'fundo-confiabilidade.png'"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "ResourcePackageItem": {
+                    "PackageName": "RegisteredResources",
+                    "PackageType": 1,
+                    "ItemName": "fundo-confiabilidade.png"
+                  }
+                }
+              },
+              "scaling": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Fit'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspace": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#FFFFFF'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "e3b72a70bd11920d423e",
+      "target": "c054b56218d0efabc5e7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "e3b72a70bd11920d423e",
+      "target": "1e71bfbf0cc481ca74b0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "e3b72a70bd11920d423e",
+      "target": "ac1c91ea0c3561d70dca",
+      "type": "NoFilter"
+    },
+    {
+      "source": "5ecd348dc1201d6cd2a0",
+      "target": "c054b56218d0efabc5e7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "5ecd348dc1201d6cd2a0",
+      "target": "1e71bfbf0cc481ca74b0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "5ecd348dc1201d6cd2a0",
+      "target": "ac1c91ea0c3561d70dca",
+      "type": "NoFilter"
+    },
+    {
+      "source": "15fb0b630b8e3b338951",
+      "target": "c054b56218d0efabc5e7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "15fb0b630b8e3b338951",
+      "target": "1e71bfbf0cc481ca74b0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "15fb0b630b8e3b338951",
+      "target": "ac1c91ea0c3561d70dca",
+      "type": "NoFilter"
+    }
+  ]
 }

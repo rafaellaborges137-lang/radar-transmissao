@@ -13,6 +13,33 @@ Edições de março de 2025 a março de 2026, com data de corte em 27/12/2026:
 - Entre as obras previstas para até 6 meses, a chance estimada de estar pronta é de **12%** na data prometida, **45%** após 90 dias e **70%** após 180 dias.
 - O percentual de obras com previsão de atraso subiu de **16,69%** (mar/2025) para **26,45%** (set/2026).
 
+## O painel
+
+O painel tem cinco páginas com menu, como um site, e uma página de detalhe para cada obra.
+
+![Página Panorama: 26,45% das obras com previsão de atraso em set/2026 e a evolução por edição](imagens/1-panorama.png)
+
+<details>
+<summary>Ver as outras páginas</summary>
+
+**Confiabilidade:** quantas previsões foram cumpridas e a chance de a obra ficar pronta depois da data prometida.
+
+![Página Confiabilidade: previsões cumpridas por edição, curva de chance e percentual por grupo](imagens/2-confiabilidade.png)
+
+**Radar:** obras previstas para os próximos 6 meses e com que frequência as datas mudam.
+
+![Página Radar: previsões adiadas e antecipadas e a tabela com 52 obras](imagens/3-radar.png)
+
+**Interrupções:** cortes de carga registrados pelo ONS, por ano e por estado.
+
+![Página Interrupções: carga cortada por ano, mapa por estado e as 10 maiores ocorrências](imagens/4-interrupcoes.png)
+
+**Método:** fontes, data de corte, limites e o experimento com modelo, de ganho inconclusivo.
+
+![Página Método: fontes, data de corte, limites e tabela do experimento](imagens/5-metodo.png)
+
+</details>
+
 ## Como funciona
 
 1. `1_extrair_rad.py` lê a tabela-resumo de sete relatórios em PDF (838 previsões, 156 obras).

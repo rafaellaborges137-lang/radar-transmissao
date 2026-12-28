@@ -20,7 +20,7 @@ table _Medidas
 			    CALCULATE ( [% Obras com Atraso], REMOVEFILTERS ( dEdicao ), dEdicao[ordem] = UltimaEdicao - 1 )
 			RETURN
 			    IF ( NOT ISBLANK ( Anterior ), ( Atual - Anterior ) * 100 )
-		formatString: 0.00
+		formatString: +0.00 "p.p.";-0.00 "p.p.";0.00 "p.p."
 		displayFolder: 1 Panorama
 		lineageTag: 51f9e170-d51d-4718-a151-16eb267585f0
 
@@ -176,6 +176,40 @@ table _Medidas
 		lineageTag: f5575562-fb3b-447e-a85b-763598ec364f
 
 		formatStringDefinition = """" & FORMAT ( SELECTEDMEASURE (), "dd/mm/yyyy" ) & """"
+
+	/// Apoio do gráfico: começo do eixo vertical, com folga para os rótulos. Não aparece no painel.
+	measure 'Início do Eixo de Datas' =
+			VAR Datas =
+			    UNION (
+			        SELECTCOLUMNS ( VALUES ( dEdicao[edicao] ), "dt", [Data da Transmissora] ),
+			        SELECTCOLUMNS ( VALUES ( dEdicao[edicao] ), "dt", [Data da SFT] ),
+			        SELECTCOLUMNS ( VALUES ( dEdicao[edicao] ), "dt", [Prazo Legal] )
+			    )
+			VAR Menor = MINX ( Datas, [dt] )
+			VAR Maior = MAXX ( Datas, [dt] )
+			RETURN
+			    IF ( NOT ISBLANK ( Menor ), INT ( Menor - MAX ( 10, 0.15 * ( Maior - Menor ) ) ) )
+		formatString: 0
+		isHidden
+		displayFolder: 5 Detalhe da obra
+		lineageTag: 6c1d2f0e-8a54-4d1b-9c37-2e5b7f90a1d4
+
+	/// Apoio do gráfico: fim do eixo vertical, com folga para os rótulos. Não aparece no painel.
+	measure 'Fim do Eixo de Datas' =
+			VAR Datas =
+			    UNION (
+			        SELECTCOLUMNS ( VALUES ( dEdicao[edicao] ), "dt", [Data da Transmissora] ),
+			        SELECTCOLUMNS ( VALUES ( dEdicao[edicao] ), "dt", [Data da SFT] ),
+			        SELECTCOLUMNS ( VALUES ( dEdicao[edicao] ), "dt", [Prazo Legal] )
+			    )
+			VAR Menor = MINX ( Datas, [dt] )
+			VAR Maior = MAXX ( Datas, [dt] )
+			RETURN
+			    IF ( NOT ISBLANK ( Maior ), INT ( Maior + MAX ( 10, 0.15 * ( Maior - Menor ) ) ) )
+		formatString: 0
+		isHidden
+		displayFolder: 5 Detalhe da obra
+		lineageTag: b7e4a913-5d28-4c6f-a1e9-73c0d84f2b65
 
 	column Coluna
 		dataType: string

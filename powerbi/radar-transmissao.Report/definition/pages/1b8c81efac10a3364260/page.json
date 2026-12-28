@@ -2,7 +2,115 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.2.0/schema.json",
   "name": "1b8c81efac10a3364260",
   "displayName": "Radar",
-  "displayOption": "FitToPage",
-  "height": 1080,
-  "width": 1920
+  "displayOption": "FitToWidth",
+  "height": 2098,
+  "width": 1600,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'fundo-radar.png'"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "ResourcePackageItem": {
+                    "PackageName": "RegisteredResources",
+                    "PackageType": 1,
+                    "ItemName": "fundo-radar.png"
+                  }
+                }
+              },
+              "scaling": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Fit'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspace": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#FFFFFF'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "cf38dd9324b5e5a63c00",
+      "target": "dc4468d3bb104b8aaba0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cf38dd9324b5e5a63c00",
+      "target": "b7f2f35c3b91edd00dac",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cf38dd9324b5e5a63c00",
+      "target": "b96373d26abe1a223bcc",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cf38dd9324b5e5a63c00",
+      "target": "c043feace71469c100b4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c043feace71469c100b4",
+      "target": "dc4468d3bb104b8aaba0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c043feace71469c100b4",
+      "target": "b7f2f35c3b91edd00dac",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c043feace71469c100b4",
+      "target": "b96373d26abe1a223bcc",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c043feace71469c100b4",
+      "target": "cf38dd9324b5e5a63c00",
+      "type": "NoFilter"
+    }
+  ]
 }
